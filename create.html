@@ -1,0 +1,1103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Tesla Platform | Create Account</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --red: #e82127;
+    --gray: #777777;
+    --border: #e8e8e8;
+    --background: #f7f7f7;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: "Inter", sans-serif;
+    background: var(--background);
+    color: var(--black);
+    font-weight: 400;
+    overflow-x: hidden;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button, a, input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: #111;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: clamp(25px, 4vw, 60px);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232,33,39,.2), transparent 70%);
+    bottom: -150px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 520px;
+    width: 100%;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(30px, 4vw, 65px);
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+.brand img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.hero-text {
+    margin-top: clamp(60px, 12vw, 150px);
+    animation: fadeUp .8s ease;
+}
+
+.tag {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.hero-text h1 {
+    font-size: clamp(40px, 5vw, 75px);
+    line-height: 1.1;
+    margin-top: 25px;
+    font-weight: 400;
+    letter-spacing: -3px;
+}
+
+.hero-text h1 span {
+    color: var(--red);
+}
+
+.hero-text p {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 25px;
+    max-width: 400px;
+    font-weight: 300;
+}
+
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: clamp(60px, 10vw, 150px);
+    color: #999;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4caf50;
+    flex-shrink: 0;
+}
+
+/* REGISTER SECTION */
+
+.register-section {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 30px;
+    background: white;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 440px;
+    animation: fadeUp .7s ease;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+/* HEADING */
+
+.welcome {
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 2px;
+}
+
+.heading h2 {
+    font-size: 34px;
+    font-weight: 500;
+    margin-top: 15px;
+    letter-spacing: -1.5px;
+}
+
+.heading p {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 10px;
+    margin-bottom: 30px;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+/* INPUTS */
+
+.input-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 9px;
+    font-weight: 500;
+}
+
+.input-group input {
+    display: block;
+    width: 100%;
+    height: 54px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 15px;
+
+    /* Prevents iPhone automatic zoom when typing */
+    font-size: 16px;
+
+    font-weight: 400;
+    background: #fafafa;
+    outline: none;
+    transition: .25s;
+    color: #111;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.input-group input:focus {
+    border-color: var(--red);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(232,33,39,.07);
+}
+
+.input-group input::placeholder {
+    color: #aaa;
+    font-size: 15px;
+    font-weight: 300;
+}
+
+/* PASSWORD */
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 12px;
+    padding: 10px 4px;
+}
+
+/* PASSWORD STRENGTH */
+
+.strength-container {
+    margin-top: 10px;
+}
+
+.strength-track {
+    height: 4px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#strengthBar {
+    width: 0%;
+    height: 100%;
+    background: var(--red);
+    transition: .3s;
+}
+
+#strengthText {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    margin-top: 7px;
+}
+
+/* TERMS */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.terms input {
+    accent-color: var(--red);
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.terms label {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #777;
+    font-weight: 300;
+}
+
+.terms a {
+    color: #111;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+/* REGISTER BUTTON */
+
+#registerButton {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 15px;
+    border: none;
+    background: black;
+    color: white;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+#registerButton:hover {
+    background: #c9181d;
+}
+
+#registerButton:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+#registerButton[hidden] {
+    display: none;
+}
+
+.arrow {
+    font-size: 20px;
+    font-weight: 300;
+}
+
+#message {
+    font-size: 12px;
+    margin-top: 15px;
+    text-align: center;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.divider span {
+    flex: 1;
+    height: 1px;
+    background: #eee;
+}
+
+.divider p {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* SOCIAL LOGIN */
+
+.social-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.social-btn {
+    min-width: 0;
+    min-height: 51px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.social-btn:hover {
+    border-color: #111;
+    background: #fafafa;
+}
+
+.social-btn img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* LOGIN */
+
+.login-text {
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+    margin-top: 25px;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.login-text a {
+    color: #111;
+    font-weight: 500;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.login-text a:hover {
+    color: var(--red);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #bbb;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        padding: 35px;
+    }
+
+    .hero-text h1 {
+        font-size: 55px;
+    }
+
+    .brand {
+        font-size: 40px;
+    }
+
+    .brand img {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .page {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        display: none;
+    }
+
+    .register-section {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 30px 22px;
+        align-items: flex-start;
+    }
+
+    .register-card {
+        max-width: 450px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 30px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 3px;
+    }
+
+    .mobile-brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .heading h2 {
+        font-size: 30px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .register-section {
+        padding: 25px 17px;
+    }
+
+    .mobile-brand {
+        margin-bottom: 25px;
+    }
+
+    .heading h2 {
+        font-size: 27px;
+    }
+
+    .heading p {
+        margin-bottom: 25px;
+    }
+
+    .input-group {
+        margin-bottom: 17px;
+    }
+
+    .social-login {
+        gap: 8px;
+    }
+
+    .social-btn {
+        font-size: 11px;
+        gap: 7px;
+    }
+
+    .divider {
+        gap: 9px;
+    }
+
+    .divider p {
+        font-size: 8px;
+    }
+}
+
+/* SHORT PHONE SCREENS */
+
+@media (max-width: 750px) and (max-height: 700px) {
+
+    .register-section {
+        align-items: flex-start;
+        padding-top: 18px;
+        padding-bottom: 20px;
+    }
+
+    .mobile-brand {
+        margin-bottom: 18px;
+    }
+
+    .mobile-brand img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .heading h2 {
+        font-size: 26px;
+        margin-top: 10px;
+    }
+
+    .heading p {
+        margin-bottom: 20px;
+    }
+
+    .input-group {
+        margin-bottom: 14px;
+    }
+
+    .input-group input {
+        height: 50px;
+    }
+
+    .terms {
+        margin: 18px 0;
+    }
+
+    .divider {
+        margin: 18px 0;
+    }
+
+    .social-btn {
+        min-height: 45px;
+    }
+
+    .login-text {
+        margin-top: 18px;
+    }
+
+    .footer {
+        margin-top: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- LEFT SIDE -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="brand">
+                <img src="IMG_3543.JPG" alt="Platform Logo">
+                <span>PLATFORM</span>
+            </div>
+
+            <div class="hero-text">
+
+                <span class="tag">YOUR FUTURE STARTS HERE</span>
+
+                <h1>
+                    Everything begins<br>
+                    with <span>you.</span>
+                </h1>
+
+                <p>
+                    Join the Tesla Platform and experience
+                    a smarter, more connected digital world.
+                </p>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span class="status-dot"></span>
+                <span>Build your future with us.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+
+    <section class="register-section">
+
+        <div class="register-card">
+
+            <div class="mobile-brand">
+                <img src="IMG_3543.JPG" alt="Platform Logo">
+                <span>PLATFORM</span>
+            </div>
+
+            <div class="heading">
+                <span class="welcome">WELCOME ABOARD</span>
+                <h2>Create Account</h2>
+                <p>Start your journey by creating your account.</p>
+            </div>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form id="registerForm">
+
+                <div class="input-group">
+
+                    <label for="fullName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@example.com"
+                        autocomplete="email"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >Show</button>
+
+                    </div>
+
+                    <div class="strength-container">
+
+                        <div class="strength-track">
+                            <div id="strengthBar"></div>
+                        </div>
+
+                        <span id="strengthText">
+                            Use at least 8 characters
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                        >Show</button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terms">
+
+                    <input type="checkbox" id="terms" required>
+
+                    <label for="terms">
+                        I agree to the
+                        <a href="terms.html">Terms of Service</a>
+                        and
+                        <a href="privacy.html">Privacy Policy</a>.
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="registerButton"
+                    hidden
+                >
+
+                    <span id="buttonText">Create Account</span>
+                    <span class="arrow">→</span>
+
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+
+            <div class="divider">
+                <span></span>
+                <p>OR CONTINUE WITH</p>
+                <span></span>
+            </div>
+
+
+            <!-- SOCIAL LOGIN -->
+
+            <div class="social-login">
+
+                <button type="button" class="social-btn" id="googleBtn">
+                    <img src="IMG_7750.JPG" alt="Google">
+                    <span>Google</span>
+                </button>
+
+                <button type="button" class="social-btn" id="appleBtn">
+                    <img src="IMG_7749.JPG" alt="Apple">
+                    <span>Apple</span>
+                </button>
+
+            </div>
+
+
+            <div class="login-text">
+                Already have an account?
+                <a href="./index.html">Log in</a>
+            </div>
+
+
+            <div class="footer">
+                TESLA PLATFORM © 2026
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // GET ELEMENTS
+
+    const registerForm = document.getElementById("registerForm");
+
+    const fullname = document.getElementById("fullName");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const terms = document.getElementById("terms");
+
+    const registerButton = document.getElementById("registerButton");
+    const buttonText = document.getElementById("buttonText");
+
+    const message = document.getElementById("message");
+
+    const strengthBar = document.getElementById("strengthBar");
+    const strengthText = document.getElementById("strengthText");
+
+
+    // SHOW / HIDE PASSWORD
+
+    document.querySelectorAll(".toggle-password").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const target = document.getElementById(this.dataset.target);
+
+            if (target.type === "password") {
+                target.type = "text";
+                this.textContent = "Hide";
+            } else {
+                target.type = "password";
+                this.textContent = "Show";
+            }
+
+        });
+
+    });
+
+
+    // PASSWORD STRENGTH
+
+    password.addEventListener("input", function () {
+
+        const value = password.value;
+
+        let strength = 0;
+
+        if (value.length >= 8) strength++;
+        if (/[A-Z]/.test(value)) strength++;
+        if (/[0-9]/.test(value)) strength++;
+        if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+        const levels = [
+            { width: "0%", text: "Use at least 8 characters" },
+            { width: "25%", text: "Weak password" },
+            { width: "50%", text: "Fair password" },
+            { width: "75%", text: "Good password" },
+            { width: "100%", text: "Strong password" }
+        ];
+
+        const colors = [
+            "#eeeeee",
+            "#e82127",
+            "#ff9800",
+            "#2196f3",
+            "#4caf50"
+        ];
+
+        strengthBar.style.width = levels[strength].width;
+        strengthBar.style.background = colors[strength];
+        strengthText.textContent = levels[strength].text;
+
+        checkRegistration();
+
+    });
+
+
+    // CHECK FORM FIELDS
+
+    function checkRegistration() {
+
+        const allFilled =
+            fullname.value.trim().length >= 2 &&
+            email.value.trim() !== "" &&
+            email.validity.valid &&
+            password.value.length >= 8 &&
+            confirmPassword.value !== "" &&
+            password.value === confirmPassword.value &&
+            terms.checked;
+
+        registerButton.hidden = !allFilled;
+
+        if (
+            confirmPassword.value !== "" &&
+            password.value !== confirmPassword.value
+        ) {
+            message.style.color = "#e82127";
+            message.textContent = "Passwords do not match.";
+        } else {
+            message.textContent = "";
+        }
+
+    }
+
+
+    // LISTEN FOR INPUT CHANGES
+
+    fullname.addEventListener("input", checkRegistration);
+    email.addEventListener("input", checkRegistration);
+    password.addEventListener("input", checkRegistration);
+    confirmPassword.addEventListener("input", checkRegistration);
+    terms.addEventListener("change", checkRegistration);
+
+
+    // SUBMIT REGISTRATION
+
+    registerForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        message.textContent = "";
+        message.style.color = "#e82127";
+
+        const nameValue = fullname.value.trim();
+        const emailValue = email.value.trim();
+
+        if (nameValue.length < 2) {
+            message.textContent = "Please enter your full name.";
+            fullname.focus();
+            return;
+        }
+
+        if (!email.validity.valid || !emailValue) {
+            message.textContent = "Please enter a valid email address.";
+            email.focus();
+            return;
+        }
+
+        if (password.value.length < 8) {
+            message.textContent = "Password must contain at least 8 characters.";
+            password.focus();
+            return;
+        }
+
+        if (password.value !== confirmPassword.value) {
+            message.textContent = "Passwords do not match.";
+            confirmPassword.focus();
+            return;
+        }
+
+        if (!terms.checked) {
+            message.textContent = "Please accept the terms and conditions.";
+            return;
+        }
+
+        try {
+
+            // SAVE USER DETAILS
+
+            localStorage.setItem("userFullName", nameValue);
+            localStorage.setItem("userEmail", emailValue);
+
+            registerButton.disabled = true;
+            buttonText.textContent = "Creating Account...";
+
+            message.style.color = "#4caf50";
+            message.textContent = "Your details have been saved. Redirecting...";
+
+            // REDIRECT
+
+            setTimeout(function () {
+                window.location.href = "loading.html";
+            }, 1000);
+
+        } catch (error) {
+
+            registerButton.disabled = false;
+            buttonText.textContent = "Create Account";
+
+            message.style.color = "#e82127";
+            message.textContent = "Unable to save your details. Please try again.";
+
+        }
+
+    });
+
+
+    // GOOGLE LOGIN PLACEHOLDER
+
+    document.getElementById("googleBtn").addEventListener("click", function () {
+        message.style.color = "#777";
+        message.textContent = "Google authentication needs to be connected.";
+    });
+
+
+    // APPLE LOGIN PLACEHOLDER
+
+    document.getElementById("appleBtn").addEventListener("click", function () {
+        message.style.color = "#777";
+        message.textContent = "Apple authentication needs to be connected.";
+    });
+
+});
+</script>
+
+</body>
+</html>
